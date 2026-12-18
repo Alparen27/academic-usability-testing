@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academic Usability Testing</title>
+<style>
+:root{--navy:#172554;--blue:#3457d5;--purple:#7656d6;--ink:#202944;--muted:#69748b;--line:#e5e9f2;--bg:#f5f7fc;--white:#fff;--green:#16845b;--red:#c24155}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#172554,#3457d5 65%,#7656d6);color:#fff;padding:28px max(22px,calc((100% - 1080px)/2))}
+.brand{font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;font-weight:700}.hero{max-width:1080px;margin:auto}.hero h1{font-size:clamp(25px,4vw,38px);margin:10px 0 6px}.hero p{margin:0;max-width:720px;color:#e5eaff}
+main{max-width:1080px;margin:28px auto;padding:0 18px 60px}.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px;align-items:start}
+aside,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 24px #24345a0a}
+aside{padding:18px;position:sticky;top:16px}.steps{list-style:none;padding:0;margin:8px 0 0}.steps li{padding:10px 11px;margin:4px 0;border-radius:10px;color:var(--muted);font-size:14px}.steps li.active{background:#edf1ff;color:var(--blue);font-weight:700}.steps li.done{color:var(--green)}
+.progress{height:7px;background:#edf0f6;border-radius:20px;overflow:hidden;margin:15px 0 5px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--purple));transition:width .2s}
+.panel{padding:clamp(18px,3vw,30px)}.section{display:none}.section.active{display:block}.eyebrow{font-size:12px;color:var(--blue);font-weight:800;letter-spacing:.1em;text-transform:uppercase}.panel h2{margin:5px 0 8px;font-size:25px}.sub{color:var(--muted);margin-top:0}.notice{background:#f0f4ff;border:1px solid #dce5ff;border-radius:12px;padding:14px 16px;margin:16px 0;font-size:14px}
+.field{margin:17px 0}.field label,.field legend{display:block;font-weight:650;margin-bottom:7px}.field input[type=text],.field input[type=number],.field textarea,.field select{width:100%;border:1px solid #d8deea;border-radius:10px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff}.field textarea{min-height:82px;resize:vertical}.muted{font-size:13px;color:var(--muted)}
+.task{border:1px solid var(--line);border-radius:13px;padding:16px;margin:14px 0}.task h3{margin:0 0 6px;font-size:17px}.task p{margin:5px 0 12px;color:#536079}.choices{display:flex;gap:10px;flex-wrap:wrap}.choice{display:flex;align-items:center;gap:7px;border:1px solid #dce1ec;border-radius:9px;padding:8px 11px;font-size:14px}
+.likert{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.likert p{margin:0 0 12px;font-weight:600}.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.scale label{border:1px solid #e0e5ef;border-radius:9px;text-align:center;padding:8px 3px;font-size:13px;cursor:pointer}.scale input{display:block;margin:0 auto 5px;accent-color:var(--blue)}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:24px}.btn{border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--blue);color:white}.secondary{background:#edf0f7;color:#35415a}.danger{background:#fff0f1;color:var(--red)}.btn:disabled{opacity:.45;cursor:not-allowed}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}th{color:#58647b;background:#f8f9fc}
+.result{background:#f5fbf8;border:1px solid #d6eee2;padding:14px;border-radius:12px;margin:14px 0}.hidden{display:none!important}.footer-note{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}aside{position:static}.steps{display:grid;grid-template-columns:repeat(2,1fr)}.scale label{font-size:11px}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<header><div class="hero"><div class="brand">Academic Usability Testing</div><h1>Evaluasi Prototype Sistem Akademik</h1><p>Bantu kami mengevaluasi kemudahan penggunaan desain sistem akademik melalui tiga tugas singkat dan kuesioner pengalaman pengguna.</p></div></header>
+<main><div class="layout">
+<aside><strong>Alur pengujian</strong><div class="progress"><span id="bar"></span></div><div class="muted" id="progressText">0 dari 5 bagian selesai</div>
+<ul class="steps" id="stepList"><li class="active">1. Data responden</li><li>2. Uji tugas</li><li>3. Penilaian SUS</li><li>4. Aksesibilitas</li><li>5. Selesai</li></ul>
+<div class="notice"><b>Privasi</b><br>Jangan masukkan NIM, kata sandi, atau informasi pribadi sensitif. Data tersimpan di browser perangkat ini.</div>
+</aside>
+<div class="panel">
+<form id="survey">
+<section class="section active" data-step="0">
+<div class="eyebrow">Bagian 1 dari 5</div><h2>Data responden</h2><p class="sub">Informasi singkat untuk mengelompokkan hasil pengujian.</p>
+<div class="field"><label for="code">Kode responden</label><input id="code" name="code" type="text" placeholder="Contoh: R01" required></div>
+<div class="field"><label for="study">Program studi (opsional)</label><input id="study" name="study" type="text" placeholder="Contoh: Sistem Informasi"></div>
+<div class="field"><label for="semester">Semester saat ini</label><select id="semester" name="semester" required><option value="">Pilih semester</option><option>1–2</option><option>3–4</option><option>5–6</option><option>7–8</option><option>Lebih dari 8</option></select></div>
+<div class="field"><label>Seberapa sering Anda menggunakan sistem akademik?</label><div class="choices"><label class="choice"><input type="radio" name="frequency" value="Sering" required> Sering</label><label class="choice"><input type="radio" name="frequency" value="Kadang-kadang"> Kadang-kadang</label><label class="choice"><input type="radio" name="frequency" value="Jarang"> Jarang</label><label class="choice"><input type="radio" name="frequency" value="Belum pernah"> Belum pernah</label></div></div>
+<div class="notice">Dengan melanjutkan, Anda bersedia memberikan penilaian terhadap prototype untuk keperluan penelitian desain. Partisipasi bersifat sukarela.</div>
+<div class="actions"><span></span><button class="btn primary" type="button" onclick="go(1)">Mulai uji tugas →</button></div>
+</section>
+
+<section class="section" data-step="1">
+<div class="eyebrow">Bagian 2 dari 5</div><h2>Uji coba tiga tugas</h2><p class="sub">Buka prototype Figma pada tab/perangkat lain. Kerjakan setiap tugas tanpa dibantu jika memungkinkan.</p>
+<div class="notice"><b>Prototype Figma</b><br><a href="https://www.figma.com/proto/f9c3mcdbG1rxGtTnyrNM0F/Tugas-E-learning?node-id=13-16&t=NaasqxtOpIc3OJiP-1&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=13%3A10&show-proto-sidebar=1" target="_blank" rel="noopener">Buka prototype Sistem Akademik</a><br><span class="muted">Catatan: tautan prototype disediakan oleh peneliti.</span></div>
+<div class="task"><h3>Tugas 1 — Melihat daftar mata kuliah</h3><p>Anda adalah mahasiswa yang ingin mengetahui mata kuliah apa saja yang sedang diambil pada semester berjalan. Temukan halaman yang menampilkan daftar mata kuliah Anda.</p><div class="field"><label>Apakah tugas berhasil diselesaikan?</label><div class="choices"><label class="choice"><input type="radio" name="t1success" value="Berhasil" required> Berhasil</label><label class="choice"><input type="radio" name="t1success" value="Sebagian"> Sebagian</label><label class="choice"><input type="radio" name="t1success" value="Tidak berhasil"> Tidak berhasil</label></div></div><div class="field"><label>Waktu penyelesaian (detik, perkiraan)</label><input type="number" min="0" name="t1time" placeholder="Contoh: 45"></div><div class="field"><label>Kesulitan yang dialami (opsional)</label><textarea name="t1note" placeholder="Tuliskan bagian yang membingungkan atau kendala yang dialami."></textarea></div></div>
+<div class="task"><h3>Tugas 2 — Melihat nilai mata kuliah</h3><p>Anda ingin mengetahui nilai yang diperoleh pada salah satu mata kuliah. Temukan halaman atau informasi yang menampilkan nilai mata kuliah tersebut.</p><div class="field"><label>Apakah tugas berhasil diselesaikan?</label><div class="choices"><label class="choice"><input type="radio" name="t2success" value="Berhasil" required> Berhasil</label><label class="choice"><input type="radio" name="t2success" value="Sebagian"> Sebagian</label><label class="choice"><input type="radio" name="t2success" value="Tidak berhasil"> Tidak berhasil</label></div></div><div class="field"><label>Waktu penyelesaian (detik, perkiraan)</label><input type="number" min="0" name="t2time" placeholder="Contoh: 60"></div><div class="field"><label>Kesulitan yang dialami (opsional)</label><textarea name="t2note" placeholder="Tuliskan bagian yang membingungkan atau kendala yang dialami."></textarea></div></div>
+<div class="task"><h3>Tugas 3 — Menemukan informasi akademik lain</h3><p>Anda ingin mengetahui informasi akademik lain, misalnya jadwal perkuliahan atau informasi profil akun. Temukan salah satu informasi tersebut melalui navigasi prototype.</p><div class="field"><label>Apakah tugas berhasil diselesaikan?</label><div class="choices"><label class="choice"><input type="radio" name="t3success" value="Berhasil" required> Berhasil</label><label class="choice"><input type="radio" name="t3success" value="Sebagian"> Sebagian</label><label class="choice"><input type="radio" name="t3success" value="Tidak berhasil"> Tidak berhasil</label></div></div><div class="field"><label>Waktu penyelesaian (detik, perkiraan)</label><input type="number" min="0" name="t3time" placeholder="Contoh: 50"></div><div class="field"><label>Kesulitan yang dialami (opsional)</label><textarea name="t3note" placeholder="Tuliskan bagian yang membingungkan atau kendala yang dialami."></textarea></div></div>
+<div class="notice">Jika fitur pada skenario tidak tersedia di prototype, pilih “Tidak berhasil” dan jelaskan pada kolom kesulitan. Jangan menebak hasil.</div>
+<div class="actions"><button class="btn secondary" type="button" onclick="go(0)">← Kembali</button><button class="btn primary" type="button" onclick="go(2)">Lanjut ke SUS →</button></div>
+</section>
+
+<section class="section" data-step="2">
+<div class="eyebrow">Bagian 3 dari 5</div><h2>System Usability Scale (SUS)</h2><p class="sub">Pilih satu jawaban untuk setiap pernyataan berdasarkan pengalaman Anda menggunakan prototype.</p>
+<div id="susQuestions"></div>
+<div class="notice">Skala: 1 = Sangat Tidak Setuju · 2 = Tidak Setuju · 3 = Netral · 4 = Setuju · 5 = Sangat Setuju.</div>
+<div class="actions"><button class="btn secondary" type="button" onclick="go(1)">← Kembali</button><button class="btn primary" type="button" onclick="go(3)">Lanjut →</button></div>
+</section>
+
+<section class="section" data-step="3">
+<div class="eyebrow">Bagian 4 dari 5</div><h2>Kepuasan dan aksesibilitas</h2><p class="sub">Berikan penilaian tambahan terkait pengalaman dan kemudahan akses.</p>
+<div id="extraQuestions"></div>
+<div class="field"><label for="best">Bagian desain yang paling membantu (opsional)</label><textarea id="best" name="best" placeholder="Contoh: menu mudah ditemukan, informasi tersusun rapi."></textarea></div>
+<div class="field"><label for="improve">Saran perbaikan (opsional)</label><textarea id="improve" name="improve" placeholder="Tuliskan saran Anda untuk meningkatkan prototype."></textarea></div>
+<div class="actions"><button class="btn secondary" type="button" onclick="go(2)">← Kembali</button><button class="btn primary" type="button" onclick="go(4)">Tinjau & simpan →</button></div>
+</section>
+
+<section class="section" data-step="4">
+<div class="eyebrow">Bagian 5 dari 5</div><h2>Terima kasih!</h2><p class="sub">Periksa ringkasan, lalu simpan jawaban Anda.</p>
+<div id="summary" class="notice"></div>
+<div class="result"><b>Catatan penyimpanan</b><br>Jawaban akan disimpan pada penyimpanan lokal browser ini. Peneliti dapat mengunduh data melalui panel pengelola di bawah.</div>
+<div class="actions"><button class="btn secondary" type="button" onclick="go(3)">← Periksa kembali</button><button class="btn primary" type="button" id="saveBtn" onclick="saveResponse()">Simpan jawaban</button></div>
+<div id="savedMessage" class="result hidden" role="status">Jawaban berhasil disimpan pada browser ini.</div>
+</section>
+</form>
+</div></div>
+
+<div class="panel" style="margin-top:22px">
+<div class="eyebrow">Khusus peneliti / evaluator</div><h2>Lembar Heuristic Evaluation</h2><p class="sub">Evaluasi ini sebaiknya diisi oleh evaluator setelah memeriksa prototype. Bagian ini terpisah dari jawaban responden.</p>
+<div class="notice">Nilai keparahan: 0 = bukan masalah, 1 = kosmetik, 2 = rendah, 3 = sedang, 4 = kritis. Dokumentasikan setidaknya lima temuan jika memang ditemukan; jangan mengisi temuan yang tidak diamati.</div>
+<div id="heuristics"></div>
+<div class="field"><label for="evaluator">Nama/kode evaluator</label><input id="evaluator" type="text" placeholder="Contoh: E01"></div>
+<div id="findings"></div>
+<div class="actions"><button class="btn secondary" type="button" onclick="addFinding()">+ Tambah temuan</button><button class="btn primary" type="button" onclick="saveHeuristic()">Simpan evaluasi heuristik</button></div>
+<div id="heuristicMsg" class="result hidden" role="status"></div>
+</div>
+
+<div class="panel" style="margin-top:22px">
+<div class="eyebrow">Pengelolaan data</div><h2>Data tersimpan di perangkat ini</h2><p class="sub">Ekspor data untuk analisis penelitian. Penyimpanan lokal tidak otomatis terkirim ke peneliti atau server.</p>
+<div id="dataCount" class="notice">Memuat data...</div>
+<div class="actions" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn primary" onclick="exportCSV()">Unduh jawaban CSV</button><button class="btn secondary" onclick="exportJSON()">Unduh semua data JSON</button><button class="btn danger" onclick="clearData()">Hapus data lokal</button></div>
+</div>
+<div class="footer-note">Academic Usability Testing · Instrumen penelitian prototype sistem akademik</div>
+</main>
+<script>
+const sus = [
+"Saya ingin menggunakan sistem akademik ini secara rutin.",
+"Saya merasa sistem ini terlalu rumit untuk digunakan.",
+"Saya merasa sistem ini mudah digunakan.",
+"Saya membutuhkan bantuan orang lain untuk menggunakan sistem ini.",
+"Saya merasa fitur-fitur dalam sistem ini terintegrasi dengan baik.",
+"Saya menemukan banyak ketidakkonsistenan dalam sistem ini.",
+"Saya merasa orang lain dapat mempelajari sistem ini dengan cepat.",
+"Saya merasa sistem ini membingungkan untuk digunakan.",
+"Saya merasa percaya diri ketika menggunakan sistem ini.",
+"Saya perlu mempelajari banyak hal terlebih dahulu sebelum dapat menggunakan sistem ini."
+];
+const extras = [
+["Saya dapat menemukan menu atau informasi yang saya butuhkan dengan mudah.","Navigasi"],
+["Tulisan, ikon, dan tombol mudah dibaca atau dikenali.","Keterbacaan"],
+["Warna teks dan latar belakang nyaman dilihat dan cukup jelas.","Kontras"],
+["Informasi tetap mudah dipahami tanpa harus mengingat langkah sebelumnya.","Kemudahan memahami"],
+["Saya merasa nyaman menggunakan tampilan sistem ini.","Kepuasan"]
+];
+const principles = [
+"Visibility of System Status","Match Between System and Real World","User Control and Freedom","Consistency and Standards","Error Prevention","Recognition Rather Than Recall","Flexibility and Efficiency of Use","Aesthetic and Minimalist Design","Help Users Recognize, Diagnose, and Recover from Errors","Help and Documentation"
+];
+const $ = id => document.getElementById(id);
+function renderLikert(container, questions, prefix){
+  $(container).innerHTML = questions.map((q,i)=>`<div class="likert"><p>${i+1}. ${q}</p><div class="scale">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="${prefix}${i+1}" value="${n}" required>${n}<br><span class="muted">${["STS","TS","Netral","Setuju","SS"][n-1]}</span></label>`).join("")}</div></div>`).join("");
+}
+renderLikert("susQuestions",sus,"sus");
+renderLikert("extraQuestions",extras.map(x=>x[0]),"extra");
+$("heuristics").innerHTML = `<table><thead><tr><th>Prinsip Nielsen</th><th>Skor 0–4</th><th>Catatan pemeriksaan</th></tr></thead><tbody>${principles.map((p,i)=>`<tr><td>${i+1}. ${p}</td><td><select id="hscore${i}" aria-label="Skor ${p}"><option value="">—</option>${[0,1,2,3,4].map(n=>`<option value="${n}">${n}</option>`).join("")}</select></td><td><input id="hnote${i}" type="text" placeholder="Catatan observasi (opsional)"></td></tr>`).join("")}</tbody></table>`;
+let findingCount=0;
+function addFinding(){
+ findingCount++;
+ const d=document.createElement("div");d.className="task";d.innerHTML=`<h3>Temuan ${findingCount}</h3>
+ <div class="field"><label>Deskripsi masalah yang benar-benar diamati</label><textarea class="fdesc" placeholder="Contoh: label menu nilai sulit dikenali..."></textarea></div>
+ <div class="field"><label>Prinsip heuristik terkait</label><select class="fprinciple"><option value="">Pilih prinsip</option>${principles.map((p,i)=>`<option value="${i+1}. ${p}">${i+1}. ${p}</option>`).join("")}</select></div>
+ <div class="field"><label>Tingkat keparahan</label><select class="fseverity"><option value="">Pilih tingkat</option><option value="0">0 — Bukan masalah</option><option value="1">1 — Kosmetik</option><option value="2">2 — Rendah</option><option value="3">3 — Sedang</option><option value="4">4 — Kritis</option></select></div>
+ <div class="field"><label>Rekomendasi perbaikan</label><textarea class="frecommend" placeholder="Usulan perbaikan desain..."></textarea></div>`;
+ $("findings").appendChild(d);
+}
+for(let i=0;i<5;i++) addFinding();
+function go(n){
+ if(n===1 && !validateFields(["code","semester"])) return alert("Lengkapi kode responden dan semester terlebih dahulu.");
+ if(n===2 && !validateRadio(["t1success","t2success","t3success"])) return alert("Pilih status penyelesaian untuk ketiga tugas.");
+ if(n===3 && !validateRadio(sus.map((_,i)=>"sus"+(i+1)))) return alert("Jawab seluruh 10 pernyataan SUS.");
+ if(n===4 && !validateRadio(extras.map((_,i)=>"extra"+(i+1)))) return alert("Lengkapi seluruh penilaian tambahan.");
+ document.querySelectorAll(".section").forEach((s,i)=>s.classList.toggle("active",i===n));
+ document.querySelectorAll("#stepList li").forEach((s,i)=>{s.classList.toggle("active",i===n);s.classList.toggle("done",i<n)});
+ $("bar").style.width=(n/4*100)+"%";$("progressText").textContent=n+" dari 4 bagian selesai";
+ if(n===4) buildSummary();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function validateFields(ids){return ids.every(id=>$(id).value.trim())}
+function validateRadio(names){return names.every(name=>document.querySelector(`input[name="${name}"]:checked`))}
+function val(name){const el=document.querySelector(`[name="${name}"]:checked`);return el?el.value:""}
+function formData(){
+ const f=new FormData($("survey")),o={};
+ for(const [k,v] of f.entries()) o[k]=v;
+ o.createdAt=new Date().toISOString();
+ o.susScore=calculateSUS();
+ return o;
+}
+function calculateSUS(){
+ let total=0;
+ for(let i=1;i<=10;i++){let v=Number(val("sus"+i));total+=(i%2===1)?v-1:5-v}
+ return Math.round(total*2.5*10)/10;
+}
+function buildSummary(){
+ const d=formData();
+ $("summary").innerHTML=`<b>Kode responden:</b> ${escapeHTML(d.code)}<br><b>Semester:</b> ${escapeHTML(d.semester)}<br><b>Skor SUS:</b> ${d.susScore}/100<br><b>Status tugas:</b> ${[1,2,3].map(i=>`T${i}: ${escapeHTML(d["t"+i+"success"])}`).join(" · ")}<br><br>Pastikan semua jawaban sudah sesuai sebelum disimpan.`;
+}
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function getStore(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return []}}
+function saveResponse(){
+ const d=formData();if(!d.code)return;
+ const all=getStore("academic_responses");all.push(d);localStorage.setItem("academic_responses",JSON.stringify(all));
+ $("saveBtn").disabled=true;$("savedMessage").classList.remove("hidden");refreshCount();
+}
+function saveHeuristic(){
+ const scores=principles.map((p,i)=>({principle:p,score:$("hscore"+i).value,note:$("hnote"+i).value}));
+ const findings=[...$("findings").children].map(el=>({description:el.querySelector(".fdesc").value,principle:el.querySelector(".fprinciple").value,severity:el.querySelector(".fseverity").value,recommendation:el.querySelector(".frecommend").value})).filter(x=>x.description.trim());
+ const entry={evaluator:$("evaluator").value,createdAt:new Date().toISOString(),scores,findings};
+ const all=getStore("academic_heuristics");all.push(entry);localStorage.setItem("academic_heuristics",JSON.stringify(all));
+ $("heuristicMsg").textContent=`Evaluasi heuristik tersimpan. ${findings.length} temuan terdokumentasi.`;$("heuristicMsg").classList.remove("hidden");refreshCount();
+}
+function refreshCount(){
+ const r=getStore("academic_responses"),h=getStore("academic_heuristics");
+ $("dataCount").textContent=`Tersimpan di browser ini: ${r.length} jawaban responden dan ${h.length} evaluasi heuristik.`;
+}
+function download(name,content,type){
+ const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url);
+}
+function exportJSON(){download("data-usability-akademik.json",JSON.stringify({responses:getStore("academic_responses"),heuristics:getStore("academic_heuristics")},null,2),"application/json")}
+function exportCSV(){
+ const rows=getStore("academic_responses");if(!rows.length)return alert("Belum ada jawaban responden.");
+ const keys=[...new Set(rows.flatMap(o=>Object.keys(o)))];
+ const quote=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+ const csv=[keys.map(quote).join(","),...rows.map(o=>keys.map(k=>quote(o[k])).join(","))].join("\n");
+ download("jawaban-responden-usability.csv","\uFEFF"+csv,"text/csv;charset=utf-8");
+}
+function clearData(){if(confirm("Hapus seluruh jawaban dan evaluasi yang tersimpan di browser ini?")){localStorage.removeItem("academic_responses");localStorage.removeItem("academic_heuristics");refreshCount();}}
+refreshCount();
+</script>
+</body></html>
